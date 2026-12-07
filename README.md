@@ -102,3 +102,7 @@ gh repo create chefette --private --source=. --push   # or create it in the web 
   you rely on them.
 - Before you change anything on a production node, read your organization's existing
   `client.rb`, run list and pipeline. Some shops wrap Chef in custom tooling.
+
+## License
+
+[MIT](LICENSE)
