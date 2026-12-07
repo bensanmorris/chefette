@@ -1,0 +1,4 @@
+# Managed by Chef (rhel_baseline). Local changes will be overwritten.
+# Sorts before 50-redhat.conf, and sshd keeps the first value it reads.
+PermitRootLogin <%= @permit_root_login %>
+PasswordAuthentication <%= @password_authentication %>

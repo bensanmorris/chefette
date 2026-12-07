@@ -1,0 +1,22 @@
+# Chef / Test Kitchen
+.kitchen/
+.kitchen.local.yml
+kitchen.local.yml
+Policyfile.lock.json.bak
+*.lock.json.bak
+nodes/
+.chef/
+*.pem
+encrypted_data_bag_secret
+
+# Ruby / tooling
+.bundle/
+vendor/
+coverage/
+.rspec_status
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

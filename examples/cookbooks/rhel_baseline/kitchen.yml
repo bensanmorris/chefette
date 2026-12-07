@@ -1,0 +1,40 @@
+---
+# Test Kitchen with full VMs (Vagrant). Real systemd, SELinux and firewalld.
+#
+#   kitchen list
+#   kitchen converge almalinux-8
+#   kitchen verify   almalinux-8
+#   kitchen test                      # everything, then destroy
+#
+# On a RHEL host you'll typically use the vagrant-libvirt plugin. Make sure the
+# box you pick is published for your provider (or use an internal RHEL box).
+# For containers instead, see kitchen.dokken.yml.
+
+driver:
+  name: vagrant
+
+provisioner:
+  name: chef_infra
+  product_name: chef          # or "cinc" for the community build
+  product_version: 18         # match the Chef Infra Client version on your fleet
+  chef_license: accept-no-persist
+  multiple_converge: 2        # converge twice...
+  enforce_idempotency: true   # ...and fail if the second run changes anything
+  deprecations_as_errors: true
+
+verifier:
+  name: inspec
+
+platforms:
+  - name: almalinux-8
+    driver:
+      box: bento/almalinux-8
+  - name: almalinux-9
+    driver:
+      box: bento/almalinux-9
+
+suites:
+  - name: default
+    verifier:
+      inspec_tests:
+        - test/integration/default

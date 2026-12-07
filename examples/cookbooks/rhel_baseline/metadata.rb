@@ -1,0 +1,12 @@
+name              'rhel_baseline'
+maintainer        'Your Team'
+maintainer_email  'team@example.com'
+license           'Apache-2.0'
+description       'Example modern cookbook: chrony, firewalld and sshd on RHEL 8/9'
+version           '1.0.0'
+chef_version      '>= 17.0'
+
+supports 'redhat',    '>= 8.0'
+supports 'almalinux', '>= 8.0'
+supports 'rocky',     '>= 8.0'
+supports 'centos_stream', '>= 8.0'

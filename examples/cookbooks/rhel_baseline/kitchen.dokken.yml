@@ -1,0 +1,46 @@
+---
+# Test Kitchen with containers (kitchen-dokken). Fast, but needs a Docker API.
+#
+#   KITCHEN_YAML=kitchen.dokken.yml kitchen test
+#
+# Containers can't run firewalld properly, so the firewall recipe is switched off
+# here. Use kitchen.yml (VMs) to test firewall changes.
+
+driver:
+  name: dokken
+  privileged: true            # needed for systemd as PID 1
+  chef_image: chef/chef       # or cincproject/cinc
+  chef_version: 18
+
+transport:
+  name: dokken
+
+provisioner:
+  name: dokken
+  chef_license: accept-no-persist
+  multiple_converge: 2
+  enforce_idempotency: true
+  deprecations_as_errors: true
+
+verifier:
+  name: inspec
+
+platforms:
+  - name: almalinux-8
+    driver:
+      image: dokken/almalinux-8
+      pid_one_command: /usr/lib/systemd/systemd
+  - name: almalinux-9
+    driver:
+      image: dokken/almalinux-9
+      pid_one_command: /usr/lib/systemd/systemd
+
+suites:
+  - name: default
+    attributes:
+      rhel_baseline:
+        firewall:
+          manage: false
+    verifier:
+      inspec_tests:
+        - test/integration/default
